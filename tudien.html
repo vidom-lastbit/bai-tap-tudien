@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ điển đơn giản</title>
+</head>
+<body>
+    <input type="text" name="text" id="text">
+    <button id="translate">Dịch</button>
+    <div id="show"></div>
+
+    <script>
+        let english = ["hello","bye","world", "morning", "evening", "number", "road"];
+        let vietnamese = ["xin chào", "tạm biệt", "thế giới", "buổi sáng", "buổi tối", "số", "con đường"];
+
+        document.getElementById("translate").addEventListener("click", function(){
+            let input = document.getElementById("text").value.trim().toLowerCase();
+            let indexEng = english.indexOf(input);
+            let indexViet = vietnamese.indexOf(input);
+
+            if(indexEng !== -1){
+                document.getElementById("show").innerText = `Nghĩa tiếng Việt: ${vietnamese[indexEng]}`;
+            } else if(indexViet !== -1){
+                document.getElementById("show").innerText = `Nghĩa tiếng Anh: ${english[indexViet]}`;
+            } else {
+                document.getElementById("show").innerText = "Không tìm thấy";
+            }
+        });
+    </script>
+</body>
+</html>
